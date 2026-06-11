@@ -1,0 +1,16 @@
+name: 24/7 Football Live
+on:
+  schedule:
+    - cron: '0 19 * * *' #
+
+jobs:
+  stream:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Install FFmpeg
+      run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+    - name: Start Live Stream
+      run: |
+        ffmpeg -i "https://www.youtube.com/live/ITx_k7uNFP4?si=id3ORe9M7bHhyIV-" -vf "crop=in_w-100:in_h-100,hflip" -c:v libx264 -preset veryfast -b:v 2500k -c:a aac -b:a 128k -f flv "rtmp://live-api-s.facebook.com:80/rtmp/FB-1315349277443653-0-Ab4eBk4uVJRaDg0akVm2MlMb"
+        
